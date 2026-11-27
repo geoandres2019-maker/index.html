@@ -607,7 +607,7 @@
 
     <!-- Lógica Principal del Aplicativo -->
     <script>
-        let CLOUD_API_URL = /*EMBEDDED_CLOUD_URL_START*/""/*EMBEDDED_CLOUD_URL_END*/;
+        let CLOUD_API_URL = /*EMBEDDED_CLOUD_URL_START*/"https://script.google.com/macros/s/AKfycbxp8bh-2d6Pdj-11JJZd3QIs6821VHbwtXeHPYR4KR02Lj6Z87dZ1Bou8a5RU419OdCXg/exec"/*EMBEDDED_CLOUD_URL_END*/;
         let ADMIN_PIN = /*EMBEDDED_ADMIN_PIN_START*/"1234"/*EMBEDDED_ADMIN_PIN_END*/;
         let RECOVERY_KEY = /*EMBEDDED_RECOVERY_KEY_START*/"RECUPERAR2026"/*EMBEDDED_RECOVERY_KEY_END*/;
         let isAdminMode = false;
@@ -985,14 +985,17 @@
                 }
             }
 
-            renderAll();
-
             if (CLOUD_API_URL) {
-                const fetched = await pullFromCloud(true);
-                if (!fetched && inventoryData.length > 0) {
-                    await pushToCloud();
+                setSyncBadge('syncing', 'Conectando con Google Sheets...');
+                const fetched = await pullFromCloud(false);
+                if (!fetched) {
+                    renderAll();
+                    if (inventoryData.length > 0) {
+                        await pushToCloud();
+                    }
                 }
             } else {
+                renderAll();
                 setSyncBadge('local', 'Autoguardado activo');
             }
         }
